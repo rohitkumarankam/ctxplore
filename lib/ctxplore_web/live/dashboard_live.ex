@@ -198,7 +198,7 @@ defmodule CtxploreWeb.DashboardLive do
         </div>
       </nav>
 
-      <div class="container mx-auto max-w-7xl px-4 py-8">
+      <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         <!-- Header -->
         <div class="text-center mb-8">
           <h1 class="text-4xl font-bold text-white mb-4">
@@ -307,23 +307,23 @@ defmodule CtxploreWeb.DashboardLive do
             <table class="w-full">
               <thead class="bg-gray-50/50">
                 <tr>
-                  <th class="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                  <th class="px-3 sm:px-6 py-3 sm:py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                     <.icon name="hero-list-bullet" class="w-4 h-4 inline mr-2" />
                     Log Description
                   </th>
-                  <th class="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                  <th class="px-3 sm:px-6 py-3 sm:py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                     <.icon name="hero-building-office" class="w-4 h-4 inline mr-2" />
                     Operator
                   </th>
-                  <th class="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                  <th class="px-3 sm:px-6 py-3 sm:py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                     <.icon name="hero-signal" class="w-4 h-4 inline mr-2" />
                     Status
                   </th>
-                  <th class="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                  <th class="px-3 sm:px-6 py-3 sm:py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                     <.icon name="hero-chart-bar" class="w-4 h-4 inline mr-2" />
                     Tree Size
                   </th>
-                  <th class="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                  <th class="px-3 sm:px-6 py-3 sm:py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                     <.icon name="hero-clock" class="w-4 h-4 inline mr-2" />
                     Response Time
                   </th>
@@ -332,7 +332,7 @@ defmodule CtxploreWeb.DashboardLive do
               <tbody class="divide-y divide-gray-200/50">
                 <%= if @loading and length(@logs) == 0 do %>
                   <tr>
-                    <td colspan="5" class="px-6 py-12 text-center">
+                    <td colspan="5" class="px-3 sm:px-6 py-8 sm:py-12 text-center">
                       <div class="flex flex-col items-center">
                         <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mb-4"></div>
                         <p class="text-gray-600">Loading Certificate Transparency logs...</p>
@@ -347,7 +347,7 @@ defmodule CtxploreWeb.DashboardLive do
                 <% else %>
                   <%= for log <- @logs do %>
                     <tr class="hover:bg-gray-50/50 transition-colors duration-200">
-                      <td class="px-6 py-4">
+                      <td class="px-3 sm:px-6 py-3 sm:py-4">
                         <div class="font-semibold text-gray-900"><%= log.description %></div>
                         <div class="text-sm text-gray-500 break-all"><%= log.url %></div>
                         <%= if log.using_cached_data do %>
@@ -357,12 +357,12 @@ defmodule CtxploreWeb.DashboardLive do
                           </span>
                         <% end %>
                       </td>
-                      <td class="px-6 py-4">
+                      <td class="px-3 sm:px-6 py-3 sm:py-4">
                         <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-gradient-to-r from-blue-500 to-purple-600 text-white">
                           <%= log.operator %>
                         </span>
                       </td>
-                      <td class="px-6 py-4">
+                      <td class="px-3 sm:px-6 py-3 sm:py-4">
                         <.status_badge status={log.status} using_cached={log.using_cached_data} />
                         <%= if log.using_cached_data and log.last_successful_query do %>
                           <div class="text-xs text-gray-500 mt-1">
@@ -370,7 +370,7 @@ defmodule CtxploreWeb.DashboardLive do
                           </div>
                         <% end %>
                       </td>
-                      <td class="px-6 py-4">
+                      <td class="px-3 sm:px-6 py-3 sm:py-4">
                         <span class="font-semibold text-gray-900">
                           <%= format_number(log.tree_size) %>
                         </span>
@@ -378,7 +378,7 @@ defmodule CtxploreWeb.DashboardLive do
                           <div class="text-xs text-gray-500">From cache</div>
                         <% end %>
                       </td>
-                      <td class="px-6 py-4">
+                      <td class="px-3 sm:px-6 py-3 sm:py-4">
                         <%= if log.response_time do %>
                           <span class="text-sm text-gray-600"><%= log.response_time %>ms</span>
                         <% else %>
@@ -407,29 +407,30 @@ defmodule CtxploreWeb.DashboardLive do
 
   defp certificate_counter(assigns) do
     ~H"""
-    <div class="certificate-counter rounded-2xl shadow-2xl border border-white/30 p-8 text-center">
-      <div class="flex flex-col items-center">
-        <div class="p-4 bg-white/20 backdrop-blur-sm rounded-2xl mb-6 inline-block">
-          <.icon name="hero-document-text" class="w-12 h-12 text-white" />
+    <div class="certificate-counter rounded-2xl shadow-2xl border border-white/30 p-4 sm:p-6 md:p-8 text-center overflow-hidden">
+      <div class="flex flex-col items-center max-w-full">
+        <div class="p-3 sm:p-4 bg-white/20 backdrop-blur-sm rounded-2xl mb-4 sm:mb-6 inline-block">
+          <.icon name="hero-document-text" class="w-8 h-8 sm:w-10 md:w-12 sm:h-10 md:h-12 text-white" />
         </div>
         <h2 class="text-white text-lg font-semibold mb-2 uppercase tracking-wider">
           Total Certificate Log Entries
         </h2>
-        <div class="text-6xl md:text-7xl font-bold text-white mb-2 font-mono tracking-tighter leading-none">
+        <div class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-2 font-mono tracking-tighter leading-none overflow-hidden">
           <span
             id="certificate-count"
             class={if @is_animating, do: "counter-update", else: ""}
+            style="word-break: break-all;"
           >
             <%= format_certificate_number(@animated_count) %>
           </span>
         </div>
-        <p class="text-white/80 text-sm">
+        <p class="text-white/80 text-xs sm:text-sm px-2">
           Across all Certificate Transparency logs.
         </p>
         <%= if @show_rate and @certificates_per_second > 0 do %>
-          <div class="mt-4 inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-400/20 text-white border border-blue-400/30">
-            <.icon name="hero-clock" class="w-4 h-4 mr-1" />
-            <%= @certificates_per_second %> certs/sec
+          <div class="mt-3 sm:mt-4 inline-flex items-center px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-medium bg-blue-400/20 text-white border border-blue-400/30">
+            <.icon name="hero-clock" class="w-3 h-3 sm:w-4 sm:h-4 mr-1" />
+            <span class="whitespace-nowrap"><%= @certificates_per_second %> certs/sec</span>
           </div>
         <% end %>
       </div>
